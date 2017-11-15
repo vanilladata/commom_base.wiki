@@ -1,7 +1,7 @@
-##1. 简述
+## 1. 简述
   在一个产品的生命周期中，开发人员需要先后在不同的环境中进行开发、测试等，而不同开发环境我们的数据源、代理类等的实现可能不同，如果我们能够将这些共有的配置信息抽取到配置文件，并且针对不同的环境进行分包/文件夹进行管理，那么我们的工程代买将变得非常简洁，本文介绍如果利用Spring中进行多环境配置的智能切换。
 
-##2.创建多个配置目录
+## 2.创建多个配置目录
 * 以ES配置为例，配置两个环境，本地开发环境：dev 生产环境：prod
 * 目录结构如下：
 ```
@@ -21,13 +21,13 @@ dataSouceName = dev
 dataSouceName = prod
 ```
 
-##3.在application.properties文件末尾指定项目/工程运行的环境
+## 3.在application.properties文件末尾指定项目/工程运行的环境
 ```
 #设置当前的环境
 spring.profiles.active=prod
 ```
 
-##4.在spring-content.xml文件中配置多个环境下各自对应的配置文件路径
+## 4.在spring-content.xml文件中配置多个环境下各自对应的配置文件路径
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
@@ -71,7 +71,7 @@ spring.profiles.active=prod
 </beans>
 ```
 
-##5.编写要自动注入的实体类。
+## 5.编写要自动注入的实体类。
 ```
 /**
  * 根据开发环境进行不同配置的自动切换
@@ -85,7 +85,7 @@ public class ESDatasourceBean {
 }
 ```
 
-##6.编写JUnit测试类
+## 6.编写JUnit测试类
 
 ```
 通过@ActiveProfiles(value = "dev")注解指定运行JUnit测试类时候所指定的环境为dev
