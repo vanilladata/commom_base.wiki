@@ -21,10 +21,20 @@ dataSouceName = dev
 dataSouceName = prod
 ```
 
-## 3.在application.properties文件末尾指定项目/工程运行的环境
+## 3.指定项目/工程运行的环境
 ```
-#设置当前的环境
+#在application.properties文件末尾指定
 spring.profiles.active=prod
+
+#tomcat容器中启动项目时候可以通过下面方式来指定
+  #windows环境下：
+    修改catalina.bat文件 在文件开始位置加入下面的命令:
+      set JAVA_OPTS="-Dspring.profiles.active=prod"
+
+  #linux环境下:
+    修改catalina.sh文件，在文件开始位置加入下面的命令:
+      JAVA_OPTS='-Dspring.profiles.active=prod'
+
 ```
 
 ## 4.在spring-content.xml文件中配置多个环境下各自对应的配置文件路径
